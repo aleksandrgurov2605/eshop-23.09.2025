@@ -1,4 +1,7 @@
-from sqlalchemy import String, Boolean, Float, Integer, ForeignKey,text
+from decimal import Decimal
+
+from sqlalchemy import String, Boolean, Float, Integer, ForeignKey, text, Numeric, Computed, Index
+from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -18,9 +21,23 @@ class Product(Base):
     rating: Mapped[float] = mapped_column(Float, default=0.0, server_default=text('0'))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-
+    tsv: Mapped[TSVECTOR] = mapped_column(
+        TSVECTOR,
+        Computed(
+            """
+            setweight(to_tsvector('english', coalesce(name, '')), 'A')
+            || 
+            setweight(to_tsvector('english', coalesce(description, '')), 'B')
+            """,
+            persisted=True,
+        ),
+        nullable=False,
+    )
 
     category: Mapped["Category"] = relationship(back_populates="products")
     reviews: Mapped[list["Review"]] = relationship(back_populates="product")
     seller = relationship("User", back_populates="products")  # New
 
+    __table_args__ = (
+        Index("ix_products_tsv_gin", "tsv", postgresql_using="gin"),
+    )

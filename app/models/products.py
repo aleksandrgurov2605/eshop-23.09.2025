@@ -13,7 +13,7 @@ class Product(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str | None] = mapped_column(String(500), nullable=True)
-    price: Mapped[float] = mapped_column(Float, nullable=False)
+    price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     image_url: Mapped[str | None] = mapped_column(String(200), nullable=True)
     stock: Mapped[int] = mapped_column(Integer, nullable=False)
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), nullable=False)
@@ -34,13 +34,12 @@ class Product(Base):
         nullable=False,
     )
 
-
     category: Mapped["Category"] = relationship(back_populates="products")
     reviews: Mapped[list["Review"]] = relationship(back_populates="product")
     seller = relationship("User", back_populates="products")
-
     cart_items: Mapped[list["CartItem"]] = relationship("CartItem", back_populates="product",
                                                         cascade="all, delete-orphan")
+    order_items: Mapped[list["OrderItem"]] = relationship("OrderItem", back_populates="product")
 
     __table_args__ = (
         Index("ix_products_tsv_gin", "tsv", postgresql_using="gin"),

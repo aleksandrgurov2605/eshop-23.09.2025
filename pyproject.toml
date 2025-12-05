@@ -17,4 +17,5 @@ dependencies = [
     "python-multipart>=0.0.20",
     "sqlalchemy>=2.0.43",
     "uvicorn>=0.36.0",
+    "yookassa>=3.8.0",
 ]

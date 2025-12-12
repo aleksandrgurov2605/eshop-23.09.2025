@@ -16,3 +16,4 @@ app/models/draft.py
 /.env
 /practice.py
 
+/.docker.env

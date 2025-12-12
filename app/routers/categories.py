@@ -7,7 +7,7 @@ from app.db_depends import get_async_db
 
 from app.models.categories import Category as CategoryModel
 from app.schemas import Category as CategorySchema, CategoryCreate
-from app.db_depends import get_db, get_async_db
+from app.db_depends import get_async_db
 
 # Создаём маршрутизатор с префиксом и тегом
 router = APIRouter(

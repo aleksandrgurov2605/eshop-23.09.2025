@@ -1,22 +1,7 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-
-from app.core.config import settings
-
-# Строка подключения для SQLite
-DATABASE_URL = "sqlite:///ecommerce.db"
-
-# Создаём Engine
-engine = create_engine(DATABASE_URL, echo=True)
-
-# Настраиваем фабрику сеансов
-SessionLocal = sessionmaker(bind=engine)
-
-
-# --------------- Асинхронное подключение к PostgreSQL -------------------------
-
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy.orm import DeclarativeBase
+
+from app.core.config import settings
 
 # Строка подключения для PostgreSQl
 DATABASE_URL = f"postgresql+asyncpg://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.DB_HOST}:{settings.DB_PORT}/{settings.DB_NAME}"
